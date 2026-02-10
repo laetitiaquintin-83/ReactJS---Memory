@@ -14,13 +14,20 @@ function App() {
 
   // Fonction pour créer/mélanger le jeu
   const createGame = () => {
-    const assets = ['⚛️', '🌐', '🚀', '🔥', '💻', '🎨'];
+    // On liste les noms de tes fichiers images (sans oublier l'extension)
+    const assets = ['1.jpg', '2.jpg', '3.jpg', '4.jpg', '5.jpg', '6.jpg'];
+
     const shuffled = [...assets, ...assets]
       .sort(() => Math.random() - 0.5)
-      .map((img) => ({ id: Math.random(), img, flipped: false, matched: false }));
+      .map((img) => ({
+        id: Math.random(),
+        img: `/images/${img}`, // Chemin vers l'image de face
+        flipped: false,
+        matched: false
+      }));
 
     setCards(shuffled);
-    setTurns(0);        // On remet le compteur à 0
+    setTurns(0);
     setChoiceOne(null);
     setChoiceTwo(null);
   };
@@ -54,14 +61,30 @@ function App() {
   };
 
   return (
-    <div className="App" style={{ textAlign: 'center' }}>
+    <div className="App" style={{
+      textAlign: 'center',
+      minHeight: '100vh',
+      backgroundColor: '#1a1a1a',
+      backgroundImage: 'url(/images/fond.jpg)',
+      backgroundSize: 'cover',
+      backgroundPosition: 'center',
+      backgroundRepeat: 'no-repeat',
+      backgroundAttachment: 'fixed',
+      color: 'white',
+      padding: '20px'
+    }}>
       <Title />
       <Button label="Nouvelle Partie" onClick={createGame} />
-      <p>Nombre de coups : {turns}</p>
+      <p style={{
+        fontSize: '1.2rem',
+        fontWeight: 'bold',
+        color: '#ff0000',
+        textShadow: '2px 2px 4px rgba(0,0,0,0.5)'
+      }}>Nombre de coups : {turns}</p>
 
       {isVictorious && (
         <div style={{
-          backgroundColor: '#4CAF50',
+          backgroundColor: '#ff0000',
           color: 'white',
           padding: '20px',
           borderRadius: '10px',
@@ -69,7 +92,8 @@ function App() {
           maxWidth: '300px',
           fontSize: '1.5rem',
           fontWeight: 'bold',
-          animation: 'bounce 1s infinite'
+          border: '3px solid white',
+          boxShadow: '0 0 20px rgba(255,0,0,0.5)'
         }}>
           🎊 BRAVO ! Tu as gagné en {turns} coups ! 🎊
         </div>

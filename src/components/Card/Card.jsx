@@ -26,15 +26,14 @@ function Card({ image, isFlipped, onClick }) {
                     width: '100%',
                     height: '100%',
                     backfaceVisibility: 'hidden',
-                    backgroundColor: '#2c3e50',
                     borderRadius: '8px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    fontSize: '2rem',
-                    color: 'white'
+                    overflow: 'hidden' // Pour que l'image ne dépasse pas des coins arrondis
                 }}>
-                    ?
+                    <img
+                        src="/images/dos.jpg"  // <--- Vérifie bien que c'est .jpg et pas .png
+                        alt="dos de carte"
+                        style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                    />
                 </div>
 
                 {/* Face Avant (Image) */}
@@ -45,13 +44,14 @@ function Card({ image, isFlipped, onClick }) {
                     backfaceVisibility: 'hidden',
                     backgroundColor: '#ecf0f1',
                     borderRadius: '8px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    fontSize: '2.5rem',
-                    transform: 'rotateY(180deg)', // Déjà tournée pour être vue après le flip
+                    transform: 'rotateY(180deg)',
+                    overflow: 'hidden'
                 }}>
-                    {image}
+                    <img
+                        src={image}
+                        alt="face de carte"
+                        style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                    />
                 </div>
             </div>
         </div>
