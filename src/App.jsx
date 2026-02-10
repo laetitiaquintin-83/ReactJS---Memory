@@ -18,7 +18,7 @@ function App() {
     const shuffled = [...assets, ...assets]
       .sort(() => Math.random() - 0.5)
       .map((img) => ({ id: Math.random(), img, flipped: false, matched: false }));
-    
+
     setCards(shuffled);
     setTurns(0);        // On remet le compteur à 0
     setChoiceOne(null);
